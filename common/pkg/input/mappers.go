@@ -21,6 +21,10 @@ func SplitLines(s string) ([]string, error) {
 	return strings.Split(s, "\n"), nil
 }
 
+func TrimWhitespace(s string) (string, error) {
+	return strings.TrimSpace(s), nil
+}
+
 func TrimWhitespaces(input []string) ([]string, error) {
 	trimmedSlice := make([]string, 0, len(input))
 	for _, s := range input {
