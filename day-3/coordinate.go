@@ -18,7 +18,7 @@ func (c Coordinate) String() string {
 	return fmt.Sprintf("(%d, %d)", c.X, c.Y)
 }
 
-func FindSquares(cols [][]Cell) [][]Coordinate {
+func FindSquares(cols [][]Cell, maxRotation int) [][]Coordinate {
 	var maxX, maxY int
 	trees := make([]Coordinate, 0)
 	for i, col := range cols {
@@ -52,20 +52,26 @@ func FindSquares(cols [][]Cell) [][]Coordinate {
 	}
 
 	var squares [][]Coordinate
-	for _, tree := range trees {
-		for y := tree.Y + 1; y <= maxY; y++ {
-			if _, ok := yIndex[y][tree.X]; ok {
-				// There's a tree at (tree.X, tree.Y) and another tree at (tree.X, y)
-				distance := y - tree.Y
-				if _, ok := xIndex[tree.X+distance][tree.Y]; ok {
-					if _, ok := xIndex[tree.X+distance][y]; ok {
-						// There's a rectangle formed by trees at (tree.X, tree.Y), (tree.X, y), (tree.X+distance, tree.Y), and (tree.X+distance, y)
-						squares = append(squares, []Coordinate{
-							newCoordinate(tree.X, tree.Y),
-							newCoordinate(tree.X, y),
-							newCoordinate(tree.X+distance, tree.Y),
-							newCoordinate(tree.X+distance, y),
-						})
+	for rotation := 0; rotation <= maxRotation; rotation++ {
+		for _, tree := range trees {
+			for y := tree.Y + 1; y <= maxY; y++ {
+				if tree.X-rotation < 0 {
+					continue
+				}
+
+				if _, ok := yIndex[y][tree.X-rotation]; ok {
+					// There's a tree at (tree.X, tree.Y) and another tree at (tree.X-rotation, y)
+					distance := y - tree.Y
+					if _, ok := xIndex[tree.X+distance][tree.Y+rotation]; ok {
+						if _, ok := xIndex[tree.X+distance-rotation][tree.Y+distance+rotation]; ok {
+							// There's a rectangle formed by trees at (tree.X, tree.Y), (tree.X-rotation, y), (tree.X+distance, tree.Y+rotation), and (tree.X+distance-rotation, tree.Y+distance+rotation)
+							squares = append(squares, []Coordinate{
+								newCoordinate(tree.X, tree.Y),
+								newCoordinate(tree.X-rotation, y),
+								newCoordinate(tree.X+distance, tree.Y+rotation),
+								newCoordinate(tree.X+distance-rotation, tree.Y+distance+rotation),
+							})
+						}
 					}
 				}
 			}

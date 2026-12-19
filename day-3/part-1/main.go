@@ -8,6 +8,6 @@ import (
 
 func main() {
 	cols := challenge.ParseInput()
-	squares := challenge.FindSquares(cols)
+	squares := challenge.FindSquares(cols, 0)
 	fmt.Println(len(squares))
 }
