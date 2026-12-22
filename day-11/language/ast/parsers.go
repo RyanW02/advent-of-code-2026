@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/RyanW02/advent-of-code-2026/day-11/language/lexer"
+	"github.com/RyanW02/advent-of-code-2026/day-011/language/lexer"
 )
 
 type Parser func(*TokenReader) (Node, int, error)

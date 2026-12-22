@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	challenge "github.com/RyanW02/advent-of-code-2026/day-2"
+	challenge "github.com/RyanW02/advent-of-code-2026/day-02"
 )
 
 func main() {

@@ -3,8 +3,8 @@ package language
 import (
 	"fmt"
 
-	"github.com/RyanW02/advent-of-code-2026/day-11/language/ast"
-	"github.com/RyanW02/advent-of-code-2026/day-11/language/lexer"
+	"github.com/RyanW02/advent-of-code-2026/day-011/language/ast"
+	"github.com/RyanW02/advent-of-code-2026/day-011/language/lexer"
 )
 
 type Heap map[string]any

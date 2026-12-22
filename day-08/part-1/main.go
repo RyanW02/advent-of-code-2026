@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	challenge "github.com/RyanW02/advent-of-code-2026/day-8"
+	challenge "github.com/RyanW02/advent-of-code-2026/day-08"
 )
 
 func main() {

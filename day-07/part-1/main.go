@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	challenge "github.com/RyanW02/advent-of-code-2026/day-7"
+	challenge "github.com/RyanW02/advent-of-code-2026/day-07"
 )
 
 type Coordinate struct {
