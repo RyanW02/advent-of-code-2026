@@ -17,6 +17,10 @@ func Map[T any, U any, V any](f1 func(T) (U, error), f2 func(U) (V, error)) func
 	}
 }
 
+func Identity(s string) (string, error) {
+	return s, nil
+}
+
 func SplitLines(s string) ([]string, error) {
 	return strings.Split(s, "\n"), nil
 }
