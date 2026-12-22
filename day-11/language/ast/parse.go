@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/RyanW02/advent-of-code-2026/day-011/language/lexer"
+	"github.com/RyanW02/advent-of-code-2026/day-11/language/lexer"
 )
 
 func ParseAst(l lexer.Lexer, input io.Reader) (Node, error) {

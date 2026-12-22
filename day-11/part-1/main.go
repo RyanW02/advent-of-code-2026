@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	challenge "github.com/RyanW02/advent-of-code-2026/day-011"
-	"github.com/RyanW02/advent-of-code-2026/day-011/language"
-	"github.com/RyanW02/advent-of-code-2026/day-011/language/ast"
-	"github.com/RyanW02/advent-of-code-2026/day-011/language/lexer"
+	challenge "github.com/RyanW02/advent-of-code-2026/day-11"
+	"github.com/RyanW02/advent-of-code-2026/day-11/language"
+	"github.com/RyanW02/advent-of-code-2026/day-11/language/ast"
+	"github.com/RyanW02/advent-of-code-2026/day-11/language/lexer"
 )
 
 func main() {

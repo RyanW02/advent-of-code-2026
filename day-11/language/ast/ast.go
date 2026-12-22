@@ -1,6 +1,6 @@
 package ast
 
-import "github.com/RyanW02/advent-of-code-2026/day-011/language/lexer"
+import "github.com/RyanW02/advent-of-code-2026/day-11/language/lexer"
 
 type (
 	Node interface {
